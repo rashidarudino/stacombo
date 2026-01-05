@@ -4,7 +4,7 @@ import { CurrencyInput } from "@/components/CurrencyInput";
 import { DenominationBadge } from "@/components/DenominationBadge";
 import { Plus, Calculator as CalculatorIcon, History, ArrowRight, Stamp, Trash2, CheckCircle2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useToast } from "@/hooks/use-toast";
+import stampIcon from "@assets/generated_images/australian_stamp_vector_icon_minimalist.png";
 
 // === LOGIC HELPERS ===
 interface Combination {
@@ -111,11 +111,11 @@ export default function Calculator() {
       <header className="bg-white border-b border-border sticky top-0 z-10 backdrop-blur-md bg-white/80">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="bg-primary/10 p-2 rounded-lg">
-              <Stamp className="w-6 h-6 text-primary" />
+            <div className="bg-primary/5 p-1.5 rounded-lg">
+              <img src={stampIcon} alt="Stacombo Icon" className="w-8 h-8 object-contain" />
             </div>
             <h1 className="text-xl font-bold font-display tracking-tight text-foreground">
-              PostageCalc
+              Stacombo
             </h1>
           </div>
         </div>
