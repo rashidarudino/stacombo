@@ -141,6 +141,10 @@ export default function Calculator() {
             </h2>
 
             <div className="space-y-4 relative z-10">
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                Calculate the perfect combination of Australian stamps for your parcels and letters. 
+                Enter your total postage cost below to find the most efficient stamp sets.
+              </p>
               <CurrencyInput 
                 value={targetAmount} 
                 onChange={setTargetAmount} 
