@@ -2,8 +2,9 @@ import React, { useState, useCallback, useMemo } from "react";
 import { useCalculations, useSaveCalculation } from "@/hooks/use-calculations";
 import { CurrencyInput } from "@/components/CurrencyInput";
 import { DenominationBadge } from "@/components/DenominationBadge";
-import { Plus, Calculator as CalculatorIcon, History, ArrowRight, Stamp, Trash2, CheckCircle2 } from "lucide-react";
+import { Plus, Calculator as CalculatorIcon, History, ArrowRight, Stamp, Trash2, CheckCircle2, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useToast } from "@/hooks/use-toast";
 import stampIcon from "@assets/generated_images/australian_stamp_vector_icon_minimalist.png";
 
 // === LOGIC HELPERS ===
