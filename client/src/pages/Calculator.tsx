@@ -54,7 +54,7 @@ function findCombinations(target: number, denoms: number[]): Combination[] {
 export default function Calculator() {
   // State
   const [targetAmount, setTargetAmount] = useState<number>(0);
-  const [availableDenoms, setAvailableDenoms] = useState<number[]>([55, 45, 110, 50, 10, 5, 20]);
+  const [availableDenoms, setAvailableDenoms] = useState<number[]>([55, 45, 110, 50]);
   const [newDenom, setNewDenom] = useState<number>(0);
   const [results, setResults] = useState<Combination[] | null>(null);
   const [isCalculating, setIsCalculating] = useState(false);
@@ -252,11 +252,11 @@ export default function Calculator() {
             )}
 
             {results && results.length === 0 && (
-              <div className="p-6 bg-red-50 text-red-800 rounded-xl border border-red-100 flex items-center gap-3">
-                <div className="bg-red-100 p-2 rounded-full"><X className="w-5 h-5 text-red-600" /></div>
+              <div className="p-6 bg-slate-100 text-slate-600 rounded-xl border border-slate-200 flex flex-col items-center justify-center text-center gap-3">
+                <Stamp className="w-12 h-12 opacity-20" />
                 <div>
-                  <p className="font-semibold">No combinations found</p>
-                  <p className="text-sm opacity-80">Try adding smaller stamp denominations (e.g. 5c, 10c).</p>
+                  <p className="font-semibold text-lg">No results</p>
+                  <p className="text-sm">Try adding different stamp denominations or checking the target amount.</p>
                 </div>
               </div>
             )}
