@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useMemo } from "react";
+import React, { useState, useCallback, useMemo, useEffect } from "react";
 import { useCalculations, useSaveCalculation } from "@/hooks/use-calculations";
 import { CurrencyInput } from "@/components/CurrencyInput";
 import { DenominationBadge } from "@/components/DenominationBadge";
@@ -97,19 +97,21 @@ export default function Calculator() {
         saveCalculation({
           targetAmount,
           denominations: availableDenoms,
-          combinations: combos, // Storing full object might be large, schema allows JSONB
+          combinations: combos,
         });
-        toast({ title: "Found!", description: `${combos.length} possible combinations found.` });
-      } else {
-        toast({ title: "No combinations", description: "Could not find exact match with available stamps.", variant: "destructive" });
       }
     }, 100);
   };
 
+  // Reset results when inputs change to avoid stale UI
+  useEffect(() => {
+    setResults(null);
+  }, [targetAmount, availableDenoms]);
+
   return (
     <div className="min-h-screen bg-slate-50 pb-20">
       {/* Header */}
-      <header className="bg-white border-b border-border sticky top-0 z-10 backdrop-blur-md bg-white/80">
+      <header className="bg-white border-b border-border sticky top-0 z-50 backdrop-blur-md bg-white/80">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="bg-primary/5 p-1.5 rounded-lg">
